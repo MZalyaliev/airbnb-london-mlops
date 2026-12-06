@@ -1,0 +1,7 @@
+**
+!src/
+!src/*.py
+!train/
+!train/Dockerfile
+!train/requirements.txt
+!train/train.py
