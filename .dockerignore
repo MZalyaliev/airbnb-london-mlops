@@ -5,3 +5,7 @@
 !train/Dockerfile
 !train/requirements.txt
 !train/train.py
+!api/
+!api/Dockerfile
+!api/requirements.txt
+!api/app.py

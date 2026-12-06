@@ -15,5 +15,29 @@ services:
     volumes:
       - models:/models
 
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    depends_on:
+      train:
+        condition: service_completed_successfully
+    environment:
+      MODEL_PATH: /models/model.pkl
+    volumes:
+      - models:/models:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=3).close()"
+      interval: 5s
+      timeout: 4s
+      retries: 6
+      start_period: 10s
+
 volumes:
   models:
