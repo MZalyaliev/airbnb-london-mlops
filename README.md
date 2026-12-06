@@ -27,6 +27,10 @@ airbnb-london-mlops/
 │   ├── train.py
 │   ├── requirements.txt
 │   └── Dockerfile
+├── api/
+│   ├── app.py
+│   ├── requirements.txt
+│   └── Dockerfile
 ├── compose.yaml
 ├── .dockerignore
 ├── .gitignore
@@ -42,6 +46,7 @@ airbnb-london-mlops/
 | Модели | scikit-learn, CatBoost |
 | Графики | Matplotlib |
 | Пакетное обучение | Docker Compose |
+| API | FastAPI, Uvicorn |
 
 ## Установка
 
@@ -95,4 +100,52 @@ docker compose logs train
 
 ```bash
 docker compose run --rm --no-deps train cat /models/metrics.json
+```
+
+## Docker API
+
+```bash
+docker compose up --build --wait
+```
+
+`api` стартует после `train` и читает `model.pkl` из тома `models`. Swagger UI — [localhost:8000/docs](http://localhost:8000/docs).
+
+### Проверка готовности
+
+```bash
+curl -fsS http://localhost:8000/health
+```
+
+```json
+{"status":"ok"}
+```
+
+### Прогноз цены за ночь, GBP
+
+```bash
+curl -fsS http://localhost:8000/predict \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "listing_id": "2145993",
+    "latitude": 51.5111,
+    "longitude": -0.19825,
+    "accommodates": 2,
+    "bathrooms": 1,
+    "bedrooms": 1,
+    "beds": 1,
+    "minimum_nights": 4,
+    "neighbourhood_cleansed": "Kensington and Chelsea",
+    "property_type": "Entire rental unit",
+    "room_type": "Entire home/apt"
+  }'
+```
+
+```json
+{"price_gbp":301.54724309136435}
+```
+
+### Остановка
+
+```bash
+docker compose down
 ```
