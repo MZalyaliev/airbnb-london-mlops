@@ -1,0 +1,19 @@
+services:
+  train:
+    build:
+      context: .
+      dockerfile: train/Dockerfile
+    environment:
+      - AWS_ACCESS_KEY_ID
+      - AWS_SECRET_ACCESS_KEY
+      - AWS_SESSION_TOKEN
+      - AWS_DEFAULT_REGION
+      - S3_ENDPOINT_URL
+      - S3_BUCKET
+      - S3_KEY
+      - MODEL_PATH=/models/model.pkl
+    volumes:
+      - models:/models
+
+volumes:
+  models:

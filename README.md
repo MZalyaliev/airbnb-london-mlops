@@ -23,6 +23,12 @@ airbnb-london-mlops/
 │   ├── preprocessing.py
 │   ├── model.py
 │   └── pipeline.py
+├── train/
+│   ├── train.py
+│   ├── requirements.txt
+│   └── Dockerfile
+├── compose.yaml
+├── .dockerignore
 ├── .gitignore
 └── README.md
 ```
@@ -35,14 +41,14 @@ airbnb-london-mlops/
 | Данные | pandas, NumPy, boto3 |
 | Модели | scikit-learn, CatBoost |
 | Графики | Matplotlib |
+| Пакетное обучение | Docker Compose |
 
 ## Установка
 
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
-python -m pip install boto3==1.37.38 pandas==2.2.3 numpy==2.2.6 \
-    scikit-learn==1.6.1 catboost==1.2.8 matplotlib jupyterlab ipykernel
+python -m pip install -r train/requirements.txt matplotlib jupyterlab ipykernel
 ```
 
 ## Настройка S3
@@ -68,4 +74,25 @@ jupyter lab 01_training.ipynb
 
 ```bash
 jupyter lab 02_pipeline.ipynb
+```
+
+## Обучение в Docker
+
+Сервис `train` запускает [train/train.py](train/train.py). Ключи S3 берутся из переменных окружения.
+
+```bash
+docker compose up --build --exit-code-from train train
+```
+
+После обучения `train` завершается с кодом 0. Статус контейнера и лог обучения:
+
+```bash
+docker compose ps -a train
+docker compose logs train
+```
+
+В томе `models` лежат модель (`model.pkl`) и метрики за июнь и сентябрь (`metrics.json`).
+
+```bash
+docker compose run --rm --no-deps train cat /models/metrics.json
 ```
