@@ -16,6 +16,13 @@
 ```text
 airbnb-london-mlops/
 ├── 01_training.ipynb
+├── 02_pipeline.ipynb
+├── src/
+│   ├── __init__.py
+│   ├── data.py
+│   ├── preprocessing.py
+│   ├── model.py
+│   └── pipeline.py
 ├── .gitignore
 └── README.md
 ```
@@ -53,4 +60,12 @@ python -m pip install boto3==1.37.38 pandas==2.2.3 numpy==2.2.6 \
 export AWS_ACCESS_KEY_ID='<идентификатор ключа>'
 export AWS_SECRET_ACCESS_KEY='<секретный ключ>'
 jupyter lab 01_training.ipynb
+```
+
+## Пайплайн
+
+[02_pipeline.ipynb](02_pipeline.ipynb) — предобработка признаков и CatBoost в одном `Pipeline`. Обученная модель сохраняется в `artifacts/model.pkl`.
+
+```bash
+jupyter lab 02_pipeline.ipynb
 ```
