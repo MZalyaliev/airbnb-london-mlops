@@ -2,13 +2,13 @@
 
 ## О проекте
 
-Прогноз стоимости ночи в Лондоне по расположению и характеристикам жилья. В [ноутбуке обучения](01_training.ipynb) сравниваются медианный прогноз, линейная регрессия и CatBoost. На сентябрьском тесте MAE CatBoost составила £62,37, для объявлений, которых не было в марте, — £86,52.
+Прогноз стоимости ночи в Лондоне по расположению и характеристикам жилья. В [ноутбуке обучения](01_training.ipynb) сравниваются медианный прогноз, линейная регрессия и CatBoost. На сентябрьском тесте MAE CatBoost составила £62,37, для объявлений, которых не было в марте, – £86,52.
 
 ## Данные
 
-- Источник — Inside Airbnb, Лондон.
-- Одна строка — объявление (`listing_id`) на дату снимка (`snapshot_date`). Цена (`price`) указана в фунтах за ночь.
-- Обучение — 21 марта 2026 года, валидация — 19 июня, тест — 17 сентября.
+- Источник – Inside Airbnb, Лондон.
+- Одна строка – объявление (`listing_id`) на дату снимка (`snapshot_date`). Цена (`price`) указана в фунтах за ночь.
+- Обучение – 21 марта 2026 года, валидация – 19 июня, тест – 17 сентября.
 - CSV хранится в Yandex Object Storage и читается через `boto3`.
 
 ## Структура проекта
@@ -17,6 +17,7 @@
 airbnb-london-mlops/
 ├── 01_training.ipynb
 ├── 02_pipeline.ipynb
+├── 03_mlflow.ipynb
 ├── src/
 │   ├── __init__.py
 │   ├── data.py
@@ -45,6 +46,7 @@ airbnb-london-mlops/
 | Данные | pandas, NumPy, boto3 |
 | Модели | scikit-learn, CatBoost |
 | Графики | Matplotlib |
+| Эксперименты | MLflow, SQLite |
 | Пакетное обучение | Docker Compose |
 | API | FastAPI, Uvicorn |
 
@@ -75,10 +77,19 @@ jupyter lab 01_training.ipynb
 
 ## Пайплайн
 
-[02_pipeline.ipynb](02_pipeline.ipynb) — предобработка признаков и CatBoost в одном `Pipeline`. Обученная модель сохраняется в `artifacts/model.pkl`.
+[02_pipeline.ipynb](02_pipeline.ipynb) – предобработка признаков и CatBoost в одном `Pipeline`. Обученная модель сохраняется в `artifacts/model.pkl`.
 
 ```bash
 jupyter lab 02_pipeline.ipynb
+```
+
+## MLflow
+
+При запуске [03_mlflow.ipynb](03_mlflow.ipynb) MLflow сохраняет результаты экспериментов и обученные модели в `artifacts/mlflow/`.
+
+```bash
+python -m pip install mlflow==3.5.1 SQLAlchemy==2.0.44
+jupyter lab 03_mlflow.ipynb
 ```
 
 ## Обучение в Docker
@@ -108,7 +119,7 @@ docker compose run --rm --no-deps train cat /models/metrics.json
 docker compose up --build --wait
 ```
 
-`api` стартует после `train` и читает `model.pkl` из тома `models`. Swagger UI — [localhost:8000/docs](http://localhost:8000/docs).
+`api` стартует после `train` и читает `model.pkl` из тома `models`. Swagger UI – [localhost:8000/docs](http://localhost:8000/docs).
 
 ### Проверка готовности
 
