@@ -24,6 +24,7 @@ airbnb-london-mlops/
 │   ├── preprocessing.py
 │   ├── model.py
 │   └── pipeline.py
+├── tests/
 ├── train/
 │   ├── train.py
 │   ├── requirements.txt
@@ -33,6 +34,8 @@ airbnb-london-mlops/
 │   ├── requirements.txt
 │   └── Dockerfile
 ├── compose.yaml
+├── pytest.ini
+├── requirements-test.txt
 ├── .dockerignore
 ├── .gitignore
 └── README.md
@@ -49,6 +52,7 @@ airbnb-london-mlops/
 | Эксперименты | MLflow, SQLite |
 | Пакетное обучение | Docker Compose |
 | API | FastAPI, Uvicorn |
+| Тестирование | pytest, HTTPX |
 
 ## Установка
 
@@ -159,4 +163,13 @@ curl -fsS http://localhost:8000/predict \
 
 ```bash
 docker compose down
+```
+
+## Тесты
+
+В [tests/](tests/) 12 тестов на подготовку данных, прогнозы пайплайна, сохранение модели и работу API. Для запуска не нужны ключи S3 и Docker.
+
+```bash
+python -m pip install -r requirements-test.txt
+pytest -q
 ```
