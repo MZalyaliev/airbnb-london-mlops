@@ -24,7 +24,15 @@ airbnb-london-mlops/
 │   ├── preprocessing.py
 │   ├── model.py
 │   └── pipeline.py
+├── .github/
+│   └── workflows/
+│       └── tests.yml
 ├── tests/
+│   ├── conftest.py
+│   ├── test_api.py
+│   ├── test_data.py
+│   ├── test_pipeline.py
+│   └── test_serialization.py
 ├── train/
 │   ├── train.py
 │   ├── requirements.txt
@@ -173,3 +181,5 @@ docker compose down
 python -m pip install -r requirements-test.txt
 pytest -q
 ```
+
+[GitHub Actions](.github/workflows/tests.yml) запускает `pytest` на Python 3.11 при каждом `push` и `pull_request`.
