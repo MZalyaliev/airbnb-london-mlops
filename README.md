@@ -18,9 +18,14 @@ airbnb-london-mlops/
 ├── 01_training.ipynb
 ├── 02_pipeline.ipynb
 ├── 03_mlflow.ipynb
+├── app.py
+├── predictions/
+│   ├── base.csv
+│   └── new.csv
 ├── src/
 │   ├── __init__.py
 │   ├── data.py
+│   ├── generate_predictions.py
 │   ├── preprocessing.py
 │   ├── model.py
 │   └── pipeline.py
@@ -43,6 +48,7 @@ airbnb-london-mlops/
 │   └── Dockerfile
 ├── compose.yaml
 ├── pytest.ini
+├── requirements.txt
 ├── requirements-test.txt
 ├── .dockerignore
 ├── .gitignore
@@ -56,7 +62,8 @@ airbnb-london-mlops/
 | Окружение | Python 3.11, JupyterLab |
 | Данные | pandas, NumPy, boto3 |
 | Модели | scikit-learn, CatBoost |
-| Графики | Matplotlib |
+| Графики | Matplotlib, Plotly |
+| Дашборд | Streamlit |
 | Эксперименты | MLflow, SQLite |
 | Пакетное обучение | Docker Compose |
 | API | FastAPI, Uvicorn |
@@ -67,7 +74,7 @@ airbnb-london-mlops/
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r train/requirements.txt matplotlib jupyterlab ipykernel
+python -m pip install -r requirements.txt matplotlib jupyterlab ipykernel
 ```
 
 ## Настройка S3
@@ -100,7 +107,6 @@ jupyter lab 02_pipeline.ipynb
 При запуске [03_mlflow.ipynb](03_mlflow.ipynb) MLflow сохраняет результаты экспериментов и обученные модели в `artifacts/mlflow/`.
 
 ```bash
-python -m pip install mlflow==3.5.1 SQLAlchemy==2.0.44
 jupyter lab 03_mlflow.ipynb
 ```
 
@@ -183,3 +189,25 @@ pytest -q
 ```
 
 [GitHub Actions](.github/workflows/tests.yml) запускает `pytest` на Python 3.11 при каждом `push` и `pull_request`.
+
+## Streamlit
+
+Сравнение прогнозов за [июнь](predictions/base.csv) и [сентябрь](predictions/new.csv).
+
+```bash
+streamlit run app.py
+```
+
+Обновление прогнозов в `base.csv` и `new.csv`
+
+```bash
+python -m src.generate_predictions
+```
+
+## Результаты
+
+| Модель | MAE, £ | RMSE, £ | R2 |
+|---|---:|---:|---:|
+| Медианный прогноз | 145,46 | 475,20 | −0,029 |
+| Линейная регрессия | 112,08 | 440,78 | 0,115 |
+| CatBoost | 62,37 | 269,33 | 0,670 |
